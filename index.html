@@ -82,9 +82,9 @@
 
 <script>
 (function () {
-  // Europa paga en euros; el resto del mundo, en dólares.
+  // España paga 80 € en euros; el resto del mundo, 99 USD.
   var tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '');
-  if (!/^(Europe|Atlantic\/(Canary|Madeira|Azores))/.test(tz)) {
+  if (!/^(Europe\/Madrid|Africa\/Ceuta|Atlantic\/Canary)$/.test(tz)) {
     document.querySelectorAll('[data-p=setup]').forEach(function (el) { el.textContent = '99 USD'; });
     document.querySelectorAll('[data-p=month]').forEach(function (el) { el.textContent = '9,99 USD'; });
     document.querySelectorAll('[data-link]').forEach(function (el) { el.href = 'https://buy.stripe.com/test_fZu00jcbafWicPl2pe2Fa01'; });
