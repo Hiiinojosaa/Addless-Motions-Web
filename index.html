@@ -124,7 +124,7 @@
 <script src="https://js.stripe.com/v3/"></script>
 <script>
 // Clave PÚBLICA de Stripe (pk_test_... o pk_live_...). Si está vacía, el botón usa el enlace de pago de siempre.
-var STRIPE_PK = '';
+var STRIPE_PK = 'pk_test_51UhVM9FqFKsFW8nSh0atNWpeToIXyBHKouBz3DM584plV4LXMlxTyPwALidad1kDqHbpz24GVQhG5MqVd1V62XUT00V4RDgQhl';
 (function () {
   if (/[?&]pago=/.test(location.search)) { document.getElementById('thanks').hidden = false; }
   var cta = document.querySelector('.cta[data-link]'), pay = document.getElementById('pay'), checkout = null;
