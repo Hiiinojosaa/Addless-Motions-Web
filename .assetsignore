@@ -3,3 +3,4 @@ README.md
 BITACORA.md
 wrangler.jsonc
 .assetsignore
+_worker.js

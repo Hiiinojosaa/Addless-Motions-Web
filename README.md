@@ -20,3 +20,9 @@ productos y el enlace en modo real y sustituye en `index.html`:
 También funciona: Workers & Pages → Create → Import a repository → elige este repo.
 Deja los valores por defecto (deploy command `npx wrangler deploy`) y despliega.
 El enlace será `https://addless-motions-web.TU-SUBDOMINIO.workers.dev`.
+
+## Pago integrado (Stripe dentro de la web)
+Funciona solo publicada en Cloudflare (usa `_worker.js`).
+1. En Cloudflare → tu proyecto → Settings → Variables and Secrets: añade el secreto `STRIPE_SECRET_KEY` con tu clave secreta de Stripe (nunca en el código).
+2. En `index.html`, pon tu clave PÚBLICA en `var STRIPE_PK = 'pk_...'`.
+Sin la clave pública, el botón usa los enlaces de pago normales.

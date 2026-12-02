@@ -113,5 +113,37 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { toggle(false); burger.focus(); } });
 })();
 </script>
+<div class="pay" id="pay" hidden>
+  <div class="pay-in">
+    <div class="pay-h"><span>Pago seguro · Addless Motions</span><button type="button" class="pay-x" aria-label="Cerrar el pago">Cerrar</button></div>
+    <div id="checkout" class="pay-box"><p class="pay-load">Cargando el pago…</p></div>
+  </div>
+</div>
+<div class="thanks" id="thanks" hidden><div><h2>¡Pago recibido!</h2><p>Te escribimos por WhatsApp en menos de 24 horas para empezar con tu web.</p><a class="cta" href="./">Volver</a></div></div>
+
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+// Clave PÚBLICA de Stripe (pk_test_... o pk_live_...). Si está vacía, el botón usa el enlace de pago de siempre.
+var STRIPE_PK = '';
+(function () {
+  if (/[?&]pago=/.test(location.search)) { document.getElementById('thanks').hidden = false; }
+  var cta = document.querySelector('.cta[data-link]'), pay = document.getElementById('pay'), checkout = null;
+  if (!STRIPE_PK || !window.Stripe) return;
+  var stripe = Stripe(STRIPE_PK);
+  function close() { pay.hidden = true; document.body.classList.remove('paying'); }
+  pay.querySelector('.pay-x').addEventListener('click', close);
+  cta.addEventListener('click', async function (e) {
+    e.preventDefault();
+    pay.hidden = false; document.body.classList.add('paying');
+    if (checkout) return;
+    try {
+      checkout = await stripe.initEmbeddedCheckout({ fetchClientSecret: async function () {
+        var r = await fetch('/api/checkout', { method: 'POST' }); var j = await r.json();
+        if (!j.clientSecret) throw new Error(j.error || 'sin sesión'); return j.clientSecret; } });
+      document.querySelector('.pay-load').remove(); checkout.mount('#checkout');
+    } catch (err) { location.href = cta.href; }
+  });
+})();
+</script>
 </body>
 </html>
