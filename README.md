@@ -15,3 +15,8 @@ Los enlaces de la web son de **modo prueba** (`test_`). Antes de cobrar de verda
 productos y el enlace en modo real y sustituye en `index.html`:
 - `https://buy.stripe.com/test_...`  → enlace de pago (montaje 80 € + panel 9,99 €/mes)
 - `https://billing.stripe.com/p/login/test_...` → área de cliente
+
+## Si Cloudflare te lleva a «Workers» en vez de «Pages»
+También funciona: Workers & Pages → Create → Import a repository → elige este repo.
+Deja los valores por defecto (deploy command `npx wrangler deploy`) y despliega.
+El enlace será `https://addless-motions-web.TU-SUBDOMINIO.workers.dev`.
