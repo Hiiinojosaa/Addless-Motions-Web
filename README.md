@@ -26,3 +26,8 @@ Funciona solo publicada en Cloudflare (usa `_worker.js`).
 1. En Cloudflare → tu proyecto → Settings → Variables and Secrets: añade el secreto `STRIPE_SECRET_KEY` con tu clave secreta de Stripe (nunca en el código).
 2. En `index.html`, pon tu clave PÚBLICA en `var STRIPE_PK = 'pk_...'`.
 Sin la clave pública, el botón usa los enlaces de pago normales.
+
+## Vercel
+1. vercel.com/new → Import `addless-motions-web` → Framework: Other → Deploy.
+2. Settings → Environment Variables: `STRIPE_SECRET_KEY` = tu clave secreta de Stripe → Redeploy.
+3. Pon la clave pública en `STRIPE_PK` de `index.html`.

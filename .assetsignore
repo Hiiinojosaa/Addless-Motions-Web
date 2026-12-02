@@ -4,3 +4,4 @@ BITACORA.md
 wrangler.jsonc
 .assetsignore
 _worker.js
+api
