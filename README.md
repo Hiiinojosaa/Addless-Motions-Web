@@ -1,5 +1,6 @@
 # Addless Motions · Web
 
+Página de pago de Addless Motions: una sola pantalla con la presentación del servicio, el pedido y el botón de pago de Stripe.
 Web estática (HTML + CSS, sin dependencias). Se abre directamente `index.html`.
 
 ## Publicarla gratis en Cloudflare Pages
