@@ -26,7 +26,7 @@ async function createSession(request, env) {
     'name_collection[business][enabled]': 'true',
     'phone_number_collection[enabled]': 'true',
     billing_address_collection: 'required',
-    return_url: origin + '/comprar.html?pago={CHECKOUT_SESSION_ID}',
+    return_url: origin + '/?pago={CHECKOUT_SESSION_ID}',
   });
   const clip = (v) => String(v || '').slice(0, 450);
   if (/.+@.+\..+/.test(d.email || '')) body.set('customer_email', clip(d.email));
