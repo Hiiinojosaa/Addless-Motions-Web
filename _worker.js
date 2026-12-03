@@ -30,7 +30,7 @@ async function createSession(request, env) {
   });
   const clip = (v) => String(v || '').slice(0, 450);
   if (/.+@.+\..+/.test(d.email || '')) body.set('customer_email', clip(d.email));
-  for (const k of ['promotora', 'evento', 'whatsapp', 'instagram', 'fourvenues']) {
+  for (const k of ['estilo', 'promotora', 'evento', 'whatsapp', 'instagram', 'fourvenues']) {
     if (d[k]) { body.set('metadata[' + k + ']', clip(d[k])); body.set('subscription_data[metadata][' + k + ']', clip(d[k])); }
   }
   const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {

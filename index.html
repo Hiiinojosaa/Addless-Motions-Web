@@ -7,71 +7,93 @@
 <meta name="description" content="Diseñamos la web de venta de entradas de tu evento con tu marca, con la venta de Fourvenues integrada. Montaje 80 € con el primer mes incluido; después 9,99 €/mes.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/pago.css">
-<link rel="stylesheet" href="assets/css/comprar.css">
+<link rel="stylesheet" href="assets/css/tienda.css">
 </head>
-<body class="buy">
+<body data-view="producto" data-var="underground">
+
+<div class="glow" aria-hidden="true"></div>
+<div class="giant" aria-hidden="true">
+  <svg class="g1" viewBox="0 0 1000 118" preserveAspectRatio="none"><text x="0" y="110" textLength="1000" lengthAdjust="spacingAndGlyphs">ADDLESS MOTIONS</text></svg>
+  <svg class="g2" viewBox="0 0 1000 400" preserveAspectRatio="none"><text x="0" y="185" textLength="1000" lengthAdjust="spacingAndGlyphs">ADDLESS</text><text x="0" y="385" textLength="1000" lengthAdjust="spacingAndGlyphs">MOTIONS</text></svg>
+</div>
 
 <header class="bar">
   <a class="brand" href="./" aria-label="Addless Motions">
     <img src="assets/img/logo.svg" alt="" width="62" height="36">
     <span class="word"><b>ADDLESS</b> MOTIONS<sup>®</sup></span>
   </a>
-  <ol class="steps" aria-label="Pasos">
-    <li data-step="1" aria-current="step"><i>1</i><span>Pago</span></li>
-    <li data-step="2"><i>2</i><span>Listo</span></li>
-  </ol>
   <button class="burger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><i></i><i></i></button>
 </header>
 
-<div class="wm" aria-hidden="true"><img src="assets/img/logo.svg" alt=""></div>
-<main class="flow">
-
-  <div class="left">
-  <div class="hero-am">
-    <h2 class="big-am">Que tu público compre las entradas <em>en tu casa.</em></h2>
-    <p>Tu evento con tu cartel, tus colores y tu line-up. La venta de Fourvenues va dentro y funciona como siempre.</p>
-  </div>
-  <aside class="summary" aria-label="Resumen del pedido">
-    <div class="tk-head"><img src="assets/img/logo.svg" alt="" width="46" height="27"><span>Pedido · Addless Motions</span></div>
-    <h2>Tu web de venta de entradas</h2>
-    <p class="tk-sub">Diseñada con tu marca, con la venta de Fourvenues dentro.</p>
-    <ul class="rows">
-      <li><span>Diseño y montaje</span><span data-p="setup">80,00 €</span></li>
-      <li><span>Primer mes de mantenimiento</span><span class="free">Incluido</span></li>
-      <li class="later"><span>Después, cada mes<small data-desde>desde el mes que viene</small></span><span data-p="month">9,99 €</span></li>
-    </ul>
-    <div class="sum"><span>Hoy</span><strong data-p="setup">80,00 €</strong></div>
-    <div class="tk-cut" aria-hidden="true"></div>
-    <ul class="trust">
-      <li>Primero ves tu diseño; si no te convence antes de empezar, te devolvemos el montaje.</li>
-      <li>Sin permanencia. Cancelas desde tu área de cliente.</li>
-      <li>Fourvenues sigue cobrando tus entradas como siempre.</li>
-    </ul>
-  </aside>
-  </div>
-
-  <!-- Paso 2 -->
-  <section class="panel" data-panel="1" aria-labelledby="t2">
-    <div class="pay-top"><div><p class="eyebrow-am">Pago seguro con Stripe</p><h1 id="t2">Tu web, con tu marca</h1></div></div>
-    <div id="checkout" class="checkout"><p class="loading">Preparando el pago seguro…</p></div>
-  </section>
-
-  <!-- Paso 3 -->
-  <section class="panel done" data-panel="2" aria-labelledby="t3" hidden>
-    <h1 id="t3">¡Ya está!</h1>
-    <p class="sub">Pago recibido. Esto es lo que pasa ahora:</p>
-    <ol class="next">
-      <li><b>Hoy</b><span>Te escribimos por WhatsApp para pedirte el cartel, el logo y tus colores.</span></li>
-      <li><b>En unos días</b><span>Te enviamos el diseño de tu web con tu evento real para que lo revises.</span></li>
-      <li><b>Cuando te guste</b><span>La publicamos con la venta de Fourvenues dentro y te damos acceso a tu panel.</span></li>
-    </ol>
-    <div class="actions">
-      <a class="am-btn" href="https://wa.me/message/Y2DNDVOOSLV5G1"><span>Escribirnos por WhatsApp</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
-      <a class="hint" href="https://billing.stripe.com/p/login/test_6oUeVdb766lI4iPd3S2Fa00">Área de cliente</a>
+<!-- 1 · El producto -->
+<main class="view producto" id="producto">
+  <div class="stage">
+    <div class="phones" aria-live="polite">
+      <img data-v="underground" src="assets/img/underground.webp" alt="Ejemplo de web de venta de entradas, estilo Underground">
+      <img data-v="amarillo" src="assets/img/amarillo.webp" alt="Ejemplo de web de venta de entradas, estilo Amarillo">
+      <img data-v="rojo" src="assets/img/rojo.webp" alt="Ejemplo de web de venta de entradas, estilo Rojo">
+      <img data-v="cromo" src="assets/img/cromo.webp" alt="Ejemplo de web de venta de entradas, estilo Cromo">
     </div>
-  </section>
+  </div>
 
+  <section class="ficha" aria-labelledby="pt">
+    <p class="kicker">Addless Motions · Edición promotoras</p>
+    <h1 id="pt">Tu web de venta <br>de entradas</h1>
+    <p class="lead">Con tu cartel, tus colores y tu line-up. La venta de Fourvenues va dentro y cobra como siempre.</p>
+
+    <div class="pick" role="radiogroup" aria-label="Estilo de partida">
+      <span class="pick-l">Estilo <b data-name>Underground</b></span>
+      <div class="sw">
+        <button type="button" role="radio" data-v="underground" data-n="Underground" aria-checked="true" aria-label="Underground" style="--c:#8b5cf6"></button>
+        <button type="button" role="radio" data-v="amarillo" data-n="Amarillo" aria-checked="false" aria-label="Amarillo" style="--c:#ffe500"></button>
+        <button type="button" role="radio" data-v="rojo" data-n="Rojo" aria-checked="false" aria-label="Rojo" style="--c:#e3120b"></button>
+        <button type="button" role="radio" data-v="cromo" data-n="Cromo" aria-checked="false" aria-label="Cromo" style="--c:#c9ccd1"></button>
+      </div>
+    </div>
+
+    <div class="price">
+      <strong data-p="setup">80 €</strong>
+      <span>Diseño y montaje · primer mes incluido<br>Después <b data-p="month">9,99 €</b> al mes, sin permanencia</span>
+    </div>
+
+    <button class="am-btn" type="button" id="lo-quiero"><span>Lo quiero</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
+  </section>
+</main>
+
+<!-- 2 · El pago -->
+<main class="view pago" id="pago" hidden>
+  <aside class="pedido" aria-label="Tu pedido">
+    <button type="button" class="volver" data-back aria-label="Volver">←<span> Volver</span></button>
+    <div class="ped-prod">
+      <img data-thumb src="assets/img/underground.webp" alt="">
+      <div>
+        <p class="kicker">Tu pedido</p>
+        <h2>Web de venta de entradas</h2>
+        <p class="estilo">Estilo <b data-name>Underground</b></p>
+      </div>
+    </div>
+    <ul class="rows">
+      <li><span>Diseño y montaje</span><span data-p="setup">80 €</span></li>
+      <li><span>Primer mes</span><span class="free">Incluido</span></li>
+      <li class="later"><span>Después, cada mes <small data-desde></small></span><span data-p="month">9,99 €</span></li>
+    </ul>
+    <div class="hoy"><span>Hoy</span><strong data-p="setup">80 €</strong></div>
+  </aside>
+  <section class="caja" aria-label="Pago seguro">
+    <div class="caja-h"><img src="assets/img/logo.svg" alt="" width="40" height="24"><span>Pago seguro · Stripe</span></div>
+    <div id="checkout" class="checkout"><p class="loading">Preparando el pago…</p></div>
+  </section>
+</main>
+
+<!-- 3 · Hecho -->
+<main class="view hecho" id="hecho" hidden>
+  <img class="hecho-logo" src="assets/img/logo.svg" alt="">
+  <h1>Es tuya.</h1>
+  <p>Pago recibido. Hoy te escribimos por WhatsApp para pedirte el cartel, el logo y tus colores, y en unos días te enseñamos tu web.</p>
+  <div class="hecho-a">
+    <a class="am-btn light" href="https://wa.me/message/Y2DNDVOOSLV5G1"><span>Escribirnos por WhatsApp</span><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+    <a class="link" href="https://billing.stripe.com/p/login/test_6oUeVdb766lI4iPd3S2Fa00">Área de cliente</a>
+  </div>
 </main>
 
 <div class="menu" id="menu" hidden>
@@ -82,17 +104,17 @@
       <button type="button" data-tab="contacto">Contacto</button>
     </nav>
     <div class="menu-body">
-      <article data-panel="nosotros">
+      <article data-tabp="nosotros">
         <p class="big">Somos un estudio de Sevilla que hace webs, diseño y software a medida.</p>
         <p>Venimos de la noche: también organizamos fiestas. Por eso sabemos lo que cuesta llenar una sala y lo que se pierde cuando, en el último paso, la gente compra en una página que no se parece en nada a tu evento.</p>
       </article>
-      <article data-panel="condiciones" hidden>
-        <p><b>Qué contratas.</b> Por <span data-cond>80 €</span> diseñamos y montamos tu web de venta de entradas, y el primer mes de mantenimiento va incluido. Después el mantenimiento cuesta <span data-p="month">9,99 €</span> al mes e incluye el panel para actualizar la web, el alojamiento, las copias de seguridad y el soporte.</p>
+      <article data-tabp="condiciones" hidden>
+        <p><b>Qué contratas.</b> Por <span data-p="setup">80 €</span> diseñamos y montamos tu web de venta de entradas, y el primer mes de mantenimiento va incluido. Después el mantenimiento cuesta <span data-p="month">9,99 €</span> al mes e incluye el panel para actualizar la web, el alojamiento, las copias de seguridad y el soporte.</p>
         <p><b>Plazos.</b> Te escribimos en menos de 24 horas desde el pago y te enviamos la propuesta de diseño en unos días.</p>
         <p><b>Bajas.</b> Sin permanencia. Cancelas desde el área de cliente y el mantenimiento sigue activo hasta el final del periodo pagado.</p>
         <p><b>Devoluciones.</b> Si cancelas antes de que empecemos el diseño, te devolvemos el montaje completo.</p>
       </article>
-      <article data-panel="contacto" hidden>
+      <article data-tabp="contacto" hidden>
         <p class="big"><a href="https://wa.me/message/Y2DNDVOOSLV5G1">631 51 13 35</a></p>
         <p>WhatsApp · Addless Motions, Sevilla (España)</p>
         <p>Facturas, tarjeta y bajas en tu <a href="https://billing.stripe.com/p/login/test_6oUeVdb766lI4iPd3S2Fa00">área de cliente</a>.</p>
@@ -101,67 +123,85 @@
   </div>
 </div>
 
-
 <script src="https://js.stripe.com/v3/"></script>
 <script>
 var STRIPE_PK = 'pk_test_51UhVM9FqFKsFW8nSh0atNWpeToIXyBHKouBz3DM584plV4LXMlxTyPwALidad1kDqHbpz24GVQhG5MqVd1V62XUT00V4RDgQhl';
 var FALLBACK = { ES: 'https://buy.stripe.com/test_6oUeVdb766lI4iPd3S2Fa00', WORLD: 'https://buy.stripe.com/test_fZu00jcbafWicPl2pe2Fa01' };
 (function () {
+  var body = document.body;
   var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
   var spain = /^(Europe\/Madrid|Africa\/Ceuta|Atlantic\/Canary)$/.test(tz);
   if (!spain) {
     document.querySelectorAll('[data-p=setup]').forEach(function (e) { e.textContent = '99 USD'; });
     document.querySelectorAll('[data-p=month]').forEach(function (e) { e.textContent = '9,99 USD'; });
-    document.querySelectorAll('[data-cond]').forEach(function (e) { e.textContent = '99 USD'; });
   }
   var d = new Date(); d.setDate(d.getDate() + 30);
   document.querySelector('[data-desde]').textContent = 'desde el ' + d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
 
-(function () {
-  var burger = document.querySelector('.burger'), menu = document.getElementById('menu');
-  var tabs = menu.querySelectorAll('[data-tab]'), panels = menu.querySelectorAll('[data-panel]');
-  function show(n) {
-    tabs.forEach(function (t) { t.toggleAttribute('aria-current', t.dataset.tab === n); });
-    panels.forEach(function (p) { p.hidden = p.dataset.panel !== n; });
-  }
-  function toggle(open, n) {
-    menu.hidden = !open; document.body.classList.toggle('open', open);
-    burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    if (open) show(n || 'nosotros');
-  }
-  burger.addEventListener('click', function () { toggle(menu.hidden); });
-  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.tab); }); });
-  document.querySelectorAll('[data-open]').forEach(function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); toggle(true, a.dataset.open); });
-  });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { toggle(false); burger.focus(); } });
-})();
-  function go(n) {
-    document.querySelectorAll('.flow [data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== String(n); });
-    document.querySelectorAll('.steps li').forEach(function (li) {
-      var s = +li.dataset.step;
-      li.toggleAttribute('aria-current', s === n); li.classList.toggle('ok', s < n);
+  /* estilo */
+  var estilo = 'underground', estiloN = 'Underground';
+  document.querySelectorAll('.sw button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      estilo = b.dataset.v; estiloN = b.dataset.n; body.dataset.var = estilo;
+      document.querySelectorAll('.sw button').forEach(function (x) { x.setAttribute('aria-checked', x === b); });
+      document.querySelectorAll('[data-name]').forEach(function (e) { e.textContent = estiloN; });
+      document.querySelector('[data-thumb]').src = 'assets/img/' + estilo + '.webp';
     });
-  }
-  document.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.go); }); });
+  });
 
-  if (/[?&]pago=/.test(location.search)) { go(2); return; }
-  var box = document.getElementById('checkout');
+  /* vistas */
+  var views = { producto: 'producto', pago: 'pago', hecho: 'hecho' };
+  function show(v) {
+    body.dataset.view = v;
+    Object.keys(views).forEach(function (k) { document.getElementById(k).hidden = k !== v; });
+  }
+
+  var box = document.getElementById('checkout'), checkout = null, loading = false;
   function fallback() {
     box.innerHTML = '<div class="fb"><p>Pulsa para pagar en la pasarela segura de Stripe.</p>' +
-      '<a class="am-btn" href="' + (spain ? FALLBACK.ES : FALLBACK.WORLD) + '"><span>Pagar ' + (spain ? '80,00 €' : '99 USD') + '</span>' +
+      '<a class="am-btn" href="' + (spain ? FALLBACK.ES : FALLBACK.WORLD) + '"><span>Pagar ' + (spain ? '80 €' : '99 USD') + '</span>' +
       '<i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>';
   }
-  (async function () {
+  async function montar() {
+    if (loading) return; loading = true;
+    if (checkout) { checkout.destroy(); checkout = null; }
+    box.innerHTML = '<p class="loading">Preparando el pago…</p>';
     try {
       if (!window.Stripe) throw new Error('Stripe.js no disponible');
-      var r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      var r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ estilo: estiloN }) });
       var j = await r.json();
       if (!j.clientSecret) throw new Error(j.error || 'sin sesión');
-      var checkout = await Stripe(STRIPE_PK).initEmbeddedCheckout({ fetchClientSecret: function () { return Promise.resolve(j.clientSecret); } });
+      checkout = await Stripe(STRIPE_PK).initEmbeddedCheckout({ fetchClientSecret: function () { return Promise.resolve(j.clientSecret); } });
       box.innerHTML = ''; checkout.mount('#checkout');
     } catch (err) { console.warn('Pago integrado no disponible:', err.message); fallback(); }
-  })();
+    loading = false;
+  }
+
+  document.getElementById('lo-quiero').addEventListener('click', function () {
+    history.pushState({ v: 'pago' }, '', '#pago'); show('pago'); montar();
+  });
+  document.querySelector('[data-back]').addEventListener('click', function () { history.back(); });
+  window.addEventListener('popstate', function () { show(location.hash === '#pago' ? 'pago' : 'producto'); if (location.hash === '#pago' && !checkout) montar(); });
+
+  if (/[?&]pago=/.test(location.search)) show('hecho');
+  else if (location.hash === '#pago') { show('pago'); montar(); }
+  else show('producto');
+
+  /* menú */
+  var burger = document.querySelector('.burger'), menu = document.getElementById('menu');
+  var tabs = menu.querySelectorAll('[data-tab]'), panels = menu.querySelectorAll('[data-tabp]');
+  function tab(n) {
+    tabs.forEach(function (t) { t.toggleAttribute('aria-current', t.dataset.tab === n); });
+    panels.forEach(function (p) { p.hidden = p.dataset.tabp !== n; });
+  }
+  function toggle(open) {
+    menu.hidden = !open; body.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    if (open) tab('nosotros');
+  }
+  burger.addEventListener('click', function () { toggle(menu.hidden); });
+  tabs.forEach(function (t) { t.addEventListener('click', function () { tab(t.dataset.tab); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { toggle(false); burger.focus(); } });
 })();
 </script>
 </body>
