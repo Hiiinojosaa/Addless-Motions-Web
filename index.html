@@ -41,7 +41,7 @@
       <li class="later"><span>Después, mantenimiento mensual<small>Panel, alojamiento y soporte · <span data-desde>desde el mes que viene</span></small></span><span data-p="month">9,99 €</span></li>
     </ul>
     <div class="sum"><span>Hoy</span><strong data-p="setup">80,00 €</strong></div>
-    <a class="cta" data-link href="https://buy.stripe.com/test_6oUeVdb766lI4iPd3S2Fa00">Pagar <span data-p="setup">80,00 €</span></a>
+    <a class="cta" data-link href="comprar.html">Contratar · <span data-p="setup">80,00 €</span></a>
     <p class="fine">Pago con tarjeta procesado por Stripe. Sin permanencia: cancelas el mantenimiento cuando quieras desde tu <a href="https://billing.stripe.com/p/login/test_6oUeVdb766lI4iPd3S2Fa00">área de cliente</a>.</p>
     <p class="ask">¿Prefieres hablarlo antes? <a href="https://wa.me/message/Y2DNDVOOSLV5G1">WhatsApp 631 51 13 35</a></p>
   </section>
@@ -87,7 +87,6 @@
   if (!/^(Europe\/Madrid|Africa\/Ceuta|Atlantic\/Canary)$/.test(tz)) {
     document.querySelectorAll('[data-p=setup]').forEach(function (el) { el.textContent = '99 USD'; });
     document.querySelectorAll('[data-p=month]').forEach(function (el) { el.textContent = '9,99 USD'; });
-    document.querySelectorAll('[data-link]').forEach(function (el) { el.href = 'https://buy.stripe.com/test_fZu00jcbafWicPl2pe2Fa01'; });
     document.querySelectorAll('[data-cond]').forEach(function (el) { el.textContent = '99 USD'; });
   }
   var d = new Date(); d.setDate(d.getDate() + 30);
@@ -128,7 +127,7 @@ var STRIPE_PK = 'pk_test_51UhVM9FqFKsFW8nSh0atNWpeToIXyBHKouBz3DM584plV4LXMlxTyP
 (function () {
   if (/[?&]pago=/.test(location.search)) { document.getElementById('thanks').hidden = false; }
   var cta = document.querySelector('.cta[data-link]'), pay = document.getElementById('pay'), checkout = null;
-  if (!STRIPE_PK || !window.Stripe) return;
+  if (true) return; // la compra se hace en comprar.html
   var stripe = Stripe(STRIPE_PK);
   function close() { pay.hidden = true; document.body.classList.remove('paying'); }
   pay.querySelector('.pay-x').addEventListener('click', close);

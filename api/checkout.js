@@ -9,6 +9,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Usa POST' });
   if (!process.env.STRIPE_SECRET_KEY) return res.status(500).json({ error: 'Falta STRIPE_SECRET_KEY' });
   const country = req.headers['x-vercel-ip-country'] || '';
+  const d = (typeof req.body === 'object' && req.body) || {};
   const p = country === 'ES' ? PRICES.ES : PRICES.WORLD;
   const origin = 'https://' + req.headers.host;
   const body = new URLSearchParams({
@@ -27,12 +28,13 @@ export default async function handler(req, res) {
     'name_collection[business][enabled]': 'true',
     'phone_number_collection[enabled]': 'true',
     billing_address_collection: 'required',
-    'custom_fields[0][key]': 'evento',
-    'custom_fields[0][label][type]': 'custom',
-    'custom_fields[0][label][custom]': 'Nombre de tu promotora o evento',
-    'custom_fields[0][type]': 'text',
-    return_url: origin + '/?pago={CHECKOUT_SESSION_ID}',
+    return_url: origin + '/comprar.html?pago={CHECKOUT_SESSION_ID}',
   });
+  const clip = (v) => String(v || '').slice(0, 450);
+  if (/.+@.+\..+/.test(d.email || '')) body.set('customer_email', clip(d.email));
+  for (const k of ['promotora', 'evento', 'whatsapp', 'instagram', 'fourvenues']) {
+    if (d[k]) { body.set('metadata[' + k + ']', clip(d[k])); body.set('subscription_data[metadata][' + k + ']', clip(d[k])); }
+  }
   const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + process.env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' },

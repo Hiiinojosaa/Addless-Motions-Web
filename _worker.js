@@ -7,6 +7,7 @@ const PRICES = {
 
 async function createSession(request, env) {
   const country = (request.cf && request.cf.country) || '';
+  let d = {}; try { d = await request.json(); } catch (e) {}
   const p = country === 'ES' ? PRICES.ES : PRICES.WORLD;
   const origin = new URL(request.url).origin;
   const body = new URLSearchParams({
@@ -25,12 +26,13 @@ async function createSession(request, env) {
     'name_collection[business][enabled]': 'true',
     'phone_number_collection[enabled]': 'true',
     billing_address_collection: 'required',
-    'custom_fields[0][key]': 'evento',
-    'custom_fields[0][label][type]': 'custom',
-    'custom_fields[0][label][custom]': 'Nombre de tu promotora o evento',
-    'custom_fields[0][type]': 'text',
-    return_url: origin + '/?pago={CHECKOUT_SESSION_ID}',
+    return_url: origin + '/comprar.html?pago={CHECKOUT_SESSION_ID}',
   });
+  const clip = (v) => String(v || '').slice(0, 450);
+  if (/.+@.+\..+/.test(d.email || '')) body.set('customer_email', clip(d.email));
+  for (const k of ['promotora', 'evento', 'whatsapp', 'instagram', 'fourvenues']) {
+    if (d[k]) { body.set('metadata[' + k + ']', clip(d[k])); body.set('subscription_data[metadata][' + k + ']', clip(d[k])); }
+  }
   const r = await fetch('https://api.stripe.com/v1/checkout/sessions', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' },

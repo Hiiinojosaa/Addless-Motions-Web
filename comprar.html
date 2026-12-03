@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contratar · Addless Motions</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/pago.css">
+<link rel="stylesheet" href="assets/css/comprar.css">
+</head>
+<body class="buy">
+
+<header class="bar">
+  <a class="brand" href="./" aria-label="Volver a Addless Motions">
+    <img src="assets/img/logo.svg" alt="" width="62" height="36">
+    <span class="word"><b>ADDLESS</b> MOTIONS<sup>®</sup></span>
+  </a>
+  <ol class="steps" aria-label="Pasos de la compra">
+    <li data-step="1" aria-current="step"><i>1</i><span>Tu evento</span></li>
+    <li data-step="2"><i>2</i><span>Pago</span></li>
+    <li data-step="3"><i>3</i><span>Listo</span></li>
+  </ol>
+  <a class="close" href="./">Salir</a>
+</header>
+
+<main class="flow">
+
+  <aside class="summary" aria-label="Resumen del pedido">
+    <h2>Tu web de venta de entradas</h2>
+    <ul class="rows">
+      <li><span>Diseño y montaje</span><span data-p="setup">80,00 €</span></li>
+      <li><span>Primer mes de mantenimiento</span><span class="free">Incluido</span></li>
+      <li class="later"><span>Después, cada mes<small data-desde>desde el mes que viene</small></span><span data-p="month">9,99 €</span></li>
+    </ul>
+    <div class="sum"><span>Hoy</span><strong data-p="setup">80,00 €</strong></div>
+    <ul class="trust">
+      <li>Primero ves tu diseño; si no te convence antes de empezar, te devolvemos el montaje.</li>
+      <li>Sin permanencia. Cancelas desde tu área de cliente.</li>
+      <li>Fourvenues sigue cobrando tus entradas como siempre.</li>
+    </ul>
+  </aside>
+
+  <!-- Paso 1 -->
+  <section class="panel" data-panel="1" aria-labelledby="t1">
+    <h1 id="t1">Cuéntanos de tu evento</h1>
+    <p class="sub">Con esto empezamos tu diseño en cuanto pagues.</p>
+    <form id="evento" novalidate>
+      <div class="grid">
+        <label>Promotora o marca<input name="promotora" required autocomplete="organization" placeholder="Bajomundo Kluv"></label>
+        <label>Próximo evento<input name="evento" placeholder="Última del año"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email" placeholder="tu@email.com"></label>
+        <label>WhatsApp<input name="whatsapp" type="tel" required autocomplete="tel" placeholder="+34 600 000 000"></label>
+        <label>Instagram<input name="instagram" placeholder="@tupromotora"></label>
+        <label>Enlace de venta de Fourvenues<input name="fourvenues" type="url" placeholder="https://www.fourvenues.com/…"></label>
+      </div>
+      <p class="err" id="err1" role="alert" hidden>Rellena la promotora, el email y el WhatsApp.</p>
+      <div class="actions">
+        <button class="cta" type="submit">Continuar al pago</button>
+        <span class="hint">Pago seguro con Stripe</span>
+      </div>
+    </form>
+  </section>
+
+  <!-- Paso 2 -->
+  <section class="panel" data-panel="2" aria-labelledby="t2" hidden>
+    <div class="pay-top"><h1 id="t2">Pago</h1><button type="button" class="back" data-go="1">← Editar datos</button></div>
+    <div id="checkout" class="checkout"><p class="loading">Preparando el pago seguro…</p></div>
+  </section>
+
+  <!-- Paso 3 -->
+  <section class="panel done" data-panel="3" aria-labelledby="t3" hidden>
+    <h1 id="t3">¡Ya está!</h1>
+    <p class="sub">Pago recibido. Esto es lo que pasa ahora:</p>
+    <ol class="next">
+      <li><b>Hoy</b><span>Te escribimos por WhatsApp para pedirte el cartel, el logo y tus colores.</span></li>
+      <li><b>En unos días</b><span>Te enviamos el diseño de tu web con tu evento real para que lo revises.</span></li>
+      <li><b>Cuando te guste</b><span>La publicamos con la venta de Fourvenues dentro y te damos acceso a tu panel.</span></li>
+    </ol>
+    <div class="actions">
+      <a class="cta" href="https://wa.me/message/Y2DNDVOOSLV5G1">Escribirnos ahora</a>
+      <a class="hint" href="https://billing.stripe.com/p/login/test_6oUeVdb766lI4iPd3S2Fa00">Área de cliente</a>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+var STRIPE_PK = 'pk_test_51UhVM9FqFKsFW8nSh0atNWpeToIXyBHKouBz3DM584plV4LXMlxTyPwALidad1kDqHbpz24GVQhG5MqVd1V62XUT00V4RDgQhl';
+var FALLBACK = { ES: 'https://buy.stripe.com/test_6oUeVdb766lI4iPd3S2Fa00', WORLD: 'https://buy.stripe.com/test_fZu00jcbafWicPl2pe2Fa01' };
+(function () {
+  var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  var spain = /^(Europe\/Madrid|Africa\/Ceuta|Atlantic\/Canary)$/.test(tz);
+  if (!spain) {
+    document.querySelectorAll('[data-p=setup]').forEach(function (e) { e.textContent = '99 USD'; });
+    document.querySelectorAll('[data-p=month]').forEach(function (e) { e.textContent = '9,99 USD'; });
+  }
+  var d = new Date(); d.setDate(d.getDate() + 30);
+  document.querySelector('[data-desde]').textContent = 'desde el ' + d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
+
+  function go(n) {
+    document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== String(n); });
+    document.querySelectorAll('.steps li').forEach(function (li) {
+      var s = +li.dataset.step;
+      li.toggleAttribute('aria-current', s === n); li.classList.toggle('ok', s < n);
+    });
+  }
+  document.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.go); }); });
+
+  if (/[?&]pago=/.test(location.search)) { go(3); return; }
+
+  var form = document.getElementById('evento'), checkout = null, stripe = window.Stripe ? Stripe(STRIPE_PK) : null;
+  try { var saved = JSON.parse(localStorage.getItem('am-evento') || '{}'); Object.keys(saved).forEach(function (k) { if (form[k]) form[k].value = saved[k]; }); } catch (e) {}
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var data = Object.fromEntries(new FormData(form));
+    var ok = data.promotora.trim() && /.+@.+\..+/.test(data.email) && data.whatsapp.trim().length > 5;
+    document.getElementById('err1').hidden = !!ok;
+    if (!ok) return;
+    try { localStorage.setItem('am-evento', JSON.stringify(data)); } catch (e) {}
+    go(2);
+    if (checkout) { checkout.destroy(); checkout = null; document.getElementById('checkout').innerHTML = '<p class="loading">Preparando el pago seguro…</p>'; }
+    try {
+      var r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      var j = await r.json();
+      if (!j.clientSecret || !stripe) throw new Error(j.error || 'sin sesión');
+      checkout = await stripe.initEmbeddedCheckout({ fetchClientSecret: function () { return Promise.resolve(j.clientSecret); } });
+      document.getElementById('checkout').innerHTML = ''; checkout.mount('#checkout');
+    } catch (err) {
+      console.warn('Pago integrado no disponible:', err.message);
+      location.href = (spain ? FALLBACK.ES : FALLBACK.WORLD) + '?prefilled_email=' + encodeURIComponent(data.email);
+    }
+  });
+})();
+</script>
+</body>
+</html>
