@@ -137,11 +137,11 @@ var STRIPE_PK = 'pk_test_51UhVM9FqFKsFW8nSh0atNWpeToIXyBHKouBz3DM584plV4LXMlxTyP
     pay.hidden = false; document.body.classList.add('paying');
     if (checkout) return;
     try {
-      checkout = await stripe.initEmbeddedCheckout({ fetchClientSecret: async function () {
-        var r = await fetch('/api/checkout', { method: 'POST' }); var j = await r.json();
-        if (!j.clientSecret) throw new Error(j.error || 'sin sesión'); return j.clientSecret; } });
+      var r = await fetch('/api/checkout', { method: 'POST' }); var j = await r.json();
+      if (!j.clientSecret) throw new Error(j.error || 'sin sesión');
+      checkout = await stripe.initEmbeddedCheckout({ fetchClientSecret: function () { return Promise.resolve(j.clientSecret); } });
       document.querySelector('.pay-load').remove(); checkout.mount('#checkout');
-    } catch (err) { location.href = cta.href; }
+    } catch (err) { console.warn('Pago integrado no disponible:', err.message); location.href = cta.href; }
   });
 })();
 </script>
